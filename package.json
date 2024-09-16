@@ -17,6 +17,7 @@
     "typescript": "^5.5.4"
   },
   "dependencies": {
+    "@inquirer/prompts": "^6.0.1",
     "commander": "^12.1.0",
     "dotenv": "^16.4.5",
     "json-schema-to-typescript": "^15.0.2"
