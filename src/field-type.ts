@@ -1,15 +1,8 @@
-import { equal } from "assert";
+import { JSONSchema } from "json-schema-to-typescript";
 
-export type Field = {
+export type Field2JsonSchema = {
   id?: number;
-  logicalName?: string;
-  physicalName?: string;
-  jsonSchema?: {
-    type: string;
-    properties?: object;
-  };
-  createdAt?: string;
-  updatedAt?: string;
+  jsonSchema?: JSONSchema;
 };
 
 export enum FieldTypeEnum {
@@ -25,7 +18,7 @@ export enum FieldTypeEnum {
   BOOLEAN = 9,
 }
 
-export const fieldTypes: Field[] = [
+export const fieldTypes: Field2JsonSchema[] = [
   {
     id: FieldTypeEnum.TEXT,
     jsonSchema: { type: "string" },
@@ -52,7 +45,32 @@ export const fieldTypes: Field[] = [
   },
   {
     id: FieldTypeEnum.MEDIA,
-    jsonSchema: { type: "object" }, //todo: add properties
+    jsonSchema: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          id: { type: "number" },
+          name: { type: "string" },
+          resource_name: { type: "string" },
+          description: { type: "string" },
+          media_type_id: { type: "number" },
+          size: { type: "string" },
+          created_at: { type: "string" },
+          updated_at: { type: "string" },
+          url: { type: "string" },
+        },
+        additionalProperties: false,
+        required: [
+          "id",
+          "name",
+          "resource_name",
+          "media_type_id",
+          "size",
+          "url",
+        ],
+      },
+    },
   },
   {
     id: FieldTypeEnum.RELATION,

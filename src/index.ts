@@ -1,7 +1,6 @@
 import dotenv from "dotenv";
 import { getFieldTypeById } from "./field-type";
-import { compile, JSONSchema } from "json-schema-to-typescript";
-import { writeFileSync } from "fs";
+import { createInterface } from "./utils";
 
 dotenv.config();
 
@@ -66,8 +65,9 @@ const response = {
   ],
 };
 
-const jsonSchema: JSONSchema = {
-  properties: Object.fromEntries(
+createInterface(
+  "Author",
+  Object.fromEntries(
     response.fields
       .map((field) => {
         const propSchema = getFieldTypeById(field.type).jsonSchema;
@@ -78,14 +78,7 @@ const jsonSchema: JSONSchema = {
       })
       .filter((field) => field !== undefined)
   ),
-  required: response.fields
+  response.fields
     .filter((field) => field.required)
-    .map((field) => field.physical_name),
-  additionalProperties: false,
-};
-
-compile(jsonSchema, response.physical_name, {
-  bannerComment: "/*\n\tDO NOT MODIFY IT BY HAND!\n*/",
-}).then((ts) => {
-  writeFileSync(`src/${response.physical_name}.ts`, ts);
-});
+    .map((field) => field.physical_name)
+);
