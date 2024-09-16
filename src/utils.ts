@@ -108,3 +108,7 @@ export function createModel() {
       .map((field) => field.physical_name)
   );
 }
+
+export function getApiUrl(path: string) {
+  return `https://api.usechow.com/v1/${path}`.replaceAll("'", "");
+}

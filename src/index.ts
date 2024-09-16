@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import dotenv from "dotenv";
 import { Command } from "commander";
+import login from "./commands/login";
 
 dotenv.config();
 
@@ -11,7 +12,7 @@ program.command("init").action(() => {
 });
 
 program.command("login").action(() => {
-  console.log("login");
+  login();
 });
 
 program.command("generate").action(() => {
