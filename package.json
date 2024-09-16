@@ -8,12 +8,16 @@
     "build": "tsc",
     "start": "node dist/index.js"
   },
+  "bin": {
+    "chow": "./dist/index.js"
+  },
   "license": "ISC",
   "devDependencies": {
     "@types/node": "^18.19.50",
     "typescript": "^5.5.4"
   },
   "dependencies": {
+    "commander": "^12.1.0",
     "dotenv": "^16.4.5",
     "json-schema-to-typescript": "^15.0.2"
   }
