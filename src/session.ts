@@ -29,34 +29,41 @@ export const isExpired = (token: string): boolean => {
   return payload.exp * 1000 < Date.now();
 };
 
+export function getUser() {
+  const config = new Configstore("chow");
+  const accessToken = config.get("access_token");
+  return decodeJWT(accessToken);
+}
+
 export async function getSession() {
   const config = new Configstore("chow");
+  const accessToken = config.get("access_token");
   const refreshToken = config.get("refresh_token");
-  const response = await fetch(getApiUrl("/auth/refresh"), {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${refreshToken}`,
-    },
-  });
-  if (response.ok) {
-    const { access_token, refresh_token } = await response.json();
-    config.set("refresh_token", refresh_token);
-    config.set("access_token", access_token);
-    return { access_token, refresh_token };
+  if (!isExpired(accessToken)) {
+    return { accessToken: accessToken, refreshToken: refreshToken };
+  } else {
+    if (!isExpired(refreshToken)) {
+      const response = await fetch(getApiUrl("/auth/refresh"), {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${refreshToken}`,
+        },
+      });
+      if (response.ok) {
+        const { access_token, refresh_token } = await response.json();
+        setSession(access_token, refresh_token);
+        return { accessToken: access_token, refreshToken: refresh_token };
+      } else {
+        throw new Error("Invalid refresh token");
+      }
+    } else {
+      throw new Error("Expired refresh token");
+    }
   }
 }
 
-export async function setSession(
-  access_token: string,
-  refresh_token: string,
-  email?: string,
-  password?: string
-) {
+export async function setSession(accessToken: string, refreshToken: string) {
   const config = new Configstore("chow");
-  config.set("refresh_token", refresh_token);
-  config.set("access_token", access_token);
-  if (email && password) {
-    config.set("email", email);
-    config.set("password", password);
-  }
+  config.set("refresh_token", refreshToken);
+  config.set("access_token", accessToken);
 }

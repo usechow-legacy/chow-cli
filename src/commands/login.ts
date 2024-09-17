@@ -17,6 +17,6 @@ export default async function login() {
 
   if (response.ok) {
     const { access_token, refresh_token } = await response.json();
-    setSession(access_token, refresh_token, email, psw);
+    setSession(access_token, refresh_token);
   }
 }
