@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "description": "Chow Client.",
   "main": "index.js",
+  "type":"module",
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js"
@@ -18,7 +19,9 @@
   },
   "dependencies": {
     "@inquirer/prompts": "^6.0.1",
+    "@types/configstore": "^6.0.2",
     "commander": "^12.1.0",
+    "configstore": "^7.0.0",
     "dotenv": "^16.4.5",
     "json-schema-to-typescript": "^15.0.2"
   }

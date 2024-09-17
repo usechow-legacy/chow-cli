@@ -110,5 +110,5 @@ export function createModel() {
 }
 
 export function getApiUrl(path: string) {
-  return `https://api.usechow.com/v1/${path}`.replaceAll("'", "");
+  return `https://api.usechow.com/v1/${path}`;
 }
