@@ -1,6 +1,7 @@
 import { compile, JSONSchema } from "json-schema-to-typescript";
 import { existsSync, mkdirSync, writeFileSync } from "fs";
 import { getFieldTypeById } from "./field-type";
+import Configstore from "configstore";
 
 export function createEnum(name: string, values: Array<string>) {
   return `export enum ${name} {
@@ -30,12 +31,6 @@ function createDirIfNotExists(dir: string) {
   if (!existsSync(dir)) {
     mkdirSync(dir);
   }
-}
-
-function getApiKeyName() {
-  const apiKeyNames = ["CHOW_API_KEY", "CHOW_KEY", "CHOW_API"];
-  const apiKeyName: string = apiKeyNames.find((key) => process.env[key]) || "";
-  return apiKeyName;
 }
 
 export function createModel() {

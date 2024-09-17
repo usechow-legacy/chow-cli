@@ -1,17 +1,29 @@
 import Configstore from "configstore";
 import { getApiUrl } from "../utils";
 import { select } from "@inquirer/prompts";
+import { jwtDecode } from "jwt-decode";
+
+type JWTPayload = {
+  id: number;
+  email: string;
+  clientId: string;
+  iat: number;
+  exp: number;
+};
 
 export default async function selectProject() {
   const config = new Configstore("chow");
+  const accessToken = config.get("access_token");
+  const { id } = jwtDecode<JWTPayload>(accessToken);
 
-  const response = await fetch(getApiUrl("admins/1/projects"), {
+  const response = await fetch(getApiUrl(`admins/${id}/projects`), {
     method: "GET",
     headers: {
-      Authorization: `Bearer ${config.get("refresh_token")}`,
+      Authorization: `Bearer ${accessToken}`,
     },
   });
-
+  if (!response.ok) {
+  }
   const projects: Array<{
     id: number;
     logical_name: string;

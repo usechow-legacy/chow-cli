@@ -1,10 +1,9 @@
 import { input, password, select } from "@inquirer/prompts";
 import { getApiUrl } from "../utils";
 import Configstore from "configstore";
+import { setSession } from "../session";
 
 export default async function login() {
-  const config = new Configstore("chow");
-
   const email = await input({ message: "Enter your email:", required: true });
   const psw = await password({ message: "Enter your password:", mask: "*" });
 
@@ -16,6 +15,8 @@ export default async function login() {
     body: JSON.stringify({ email, password: psw }),
   });
 
-  const { refresh_token } = await response.json();
-  config.set("refresh_token", refresh_token);
+  if (response.ok) {
+    const { access_token, refresh_token } = await response.json();
+    setSession(access_token, refresh_token, email, psw);
+  }
 }
