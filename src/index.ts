@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { Command } from "commander";
 import login from "./commands/login";
+import selectModels from "./commands/select-models";
 
 const program = new Command();
 
@@ -13,7 +14,7 @@ program.command("login").action(() => {
 });
 
 program.command("generate").action(() => {
-  console.log("generate");
+  selectModels();
 });
 
 program.parse();

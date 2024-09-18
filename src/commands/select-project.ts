@@ -1,10 +1,12 @@
 import { getApiUrl } from "../utils";
 import { select } from "@inquirer/prompts";
 import { getSession, getUser } from "../session";
+import Configstore from "configstore";
 
 export default async function selectProject() {
   const { accessToken } = await getSession();
   const { id } = getUser();
+  const config = new Configstore("chow");
 
   const response = await fetch(getApiUrl(`admins/${id}/projects`), {
     method: "GET",
@@ -12,7 +14,8 @@ export default async function selectProject() {
       Authorization: `Bearer ${accessToken}`,
     },
   });
-  if (!response.ok) {
+
+  if (response.ok) {
     const projects: Array<{
       id: number;
       logical_name: string;
@@ -22,7 +25,7 @@ export default async function selectProject() {
       active: boolean;
       created_at: string;
       updated_at: string;
-    }> = await response.json();
+    }> = (await response.json()) as any;
 
     const project = await select({
       choices: projects.map((p) => {
@@ -34,5 +37,9 @@ export default async function selectProject() {
       }),
       message: "Select a project:",
     });
+
+    config.set("project", project);
+  } else {
+    throw new Error("Failed to fetch projects");
   }
 }

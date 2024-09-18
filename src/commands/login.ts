@@ -1,6 +1,5 @@
-import { input, password, select } from "@inquirer/prompts";
+import { input, password } from "@inquirer/prompts";
 import { getApiUrl } from "../utils";
-import Configstore from "configstore";
 import { setSession } from "../session";
 
 export default async function login() {
@@ -16,7 +15,10 @@ export default async function login() {
   });
 
   if (response.ok) {
-    const { access_token, refresh_token } = await response.json();
+    const { access_token, refresh_token } = (await response.json()) as {
+      access_token: string;
+      refresh_token: string;
+    };
     setSession(access_token, refresh_token);
   }
 }

@@ -50,7 +50,10 @@ export async function getSession() {
         },
       });
       if (response.ok) {
-        const { access_token, refresh_token } = await response.json();
+        const { access_token, refresh_token } = (await response.json()) as {
+          access_token: string;
+          refresh_token: string;
+        };
         setSession(access_token, refresh_token);
         return { accessToken: access_token, refreshToken: refresh_token };
       } else {
