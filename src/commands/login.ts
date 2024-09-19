@@ -1,8 +1,20 @@
-import { input, password } from "@inquirer/prompts";
+import { confirm, input, password } from "@inquirer/prompts";
 import { getApiUrl } from "../utils";
-import { setSession } from "../session";
+import { checkPreviousLogin, setSession } from "../session";
 
 export default async function login() {
+  const previousLogin = await checkPreviousLogin();
+  if (previousLogin) {
+    const confirmation = await confirm({
+      message: "Would you like to overwrite the previous login?",
+      transformer(value) {
+        return value ? "Yes" : "No";
+      },
+    });
+    if (!confirmation) {
+      return;
+    }
+  }
   const email = await input({ message: "Enter your email:", required: true });
   const psw = await password({ message: "Enter your password:", mask: "*" });
 

@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 import { Command } from "commander";
 import login from "./commands/login";
+import logout from "./commands/logout";
 import selectModels from "./commands/select-models";
 import selectProject from "./commands/select-project";
+import generateModels from "./commands/generate-models";
 
 const program = new Command();
 
@@ -28,6 +30,16 @@ program.command("login").action(() => {
   }
 });
 
+program.command("logout").action(() => {
+  try {
+    logout();
+  } catch (error) {
+    if (error instanceof Error) {
+      console.error(error.message);
+    }
+  }
+});
+
 program.command("project").action(() => {
   try {
     selectProject();
@@ -41,9 +53,10 @@ program.command("project").action(() => {
 program
   .command("generate")
   .option("-a, --all", "Generate all models")
-  .action((options) => {
+  .action(async (options) => {
     try {
-      selectModels(options.all);
+      await selectModels(options.all);
+      await generateModels();
     } catch (error) {
       if (error instanceof Error) {
         console.error(error.message);

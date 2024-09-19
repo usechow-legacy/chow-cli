@@ -70,3 +70,18 @@ export async function setSession(accessToken: string, refreshToken: string) {
   config.set("refresh_token", refreshToken);
   config.set("access_token", accessToken);
 }
+
+export async function deleteSession() {
+  const config = new Configstore("chow");
+  config.delete("refresh_token");
+  config.delete("access_token");
+}
+
+export async function checkPreviousLogin() {
+  const config = new Configstore("chow");
+  const refreshToken = config.get("refresh_token");
+  if (refreshToken && !isExpired(refreshToken)) {
+    return true;
+  }
+  return false;
+}
