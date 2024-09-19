@@ -39,11 +39,11 @@ export async function getSession() {
   const config = new Configstore("chow");
   const accessToken = config.get("access_token");
   const refreshToken = config.get("refresh_token");
-  if (!isExpired(accessToken)) {
+  if (accessToken && !isExpired(accessToken)) {
     return { accessToken: accessToken, refreshToken: refreshToken };
   } else {
-    if (!isExpired(refreshToken)) {
-      const response = await fetch(getApiUrl("/auth/refresh"), {
+    if (refreshToken && !isExpired(refreshToken)) {
+      const response = await fetch(getApiUrl("auth/refresh"), {
         method: "POST",
         headers: {
           Authorization: `Bearer ${refreshToken}`,

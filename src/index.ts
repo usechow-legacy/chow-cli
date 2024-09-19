@@ -2,19 +2,50 @@
 import { Command } from "commander";
 import login from "./commands/login";
 import selectModels from "./commands/select-models";
+import selectProject from "./commands/select-project";
 
 const program = new Command();
 
-program.command("init").action(() => {
-  console.log("init");
+program.command("init").action(async () => {
+  try {
+    await login();
+    await selectProject();
+    await selectModels();
+  } catch (error) {
+    if (error instanceof Error) {
+      console.error(error.message);
+    }
+  }
 });
 
 program.command("login").action(() => {
-  login();
+  try {
+    login();
+  } catch (error) {
+    if (error instanceof Error) {
+      console.error(error.message);
+    }
+  }
+});
+
+program.command("project").action(() => {
+  try {
+    selectProject();
+  } catch (error) {
+    if (error instanceof Error) {
+      console.error(error.message);
+    }
+  }
 });
 
 program.command("generate").action(() => {
-  selectModels();
+  try {
+    selectModels();
+  } catch (error) {
+    if (error instanceof Error) {
+      console.error(error.message);
+    }
+  }
 });
 
 program.parse();
