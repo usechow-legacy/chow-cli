@@ -2,6 +2,7 @@ import { getApiUrl } from "../utils";
 import { select } from "@inquirer/prompts";
 import { getSession, getUser } from "../session";
 import Configstore from "configstore";
+import Project from "../types/project";
 
 export default async function selectProject() {
   const { accessToken } = await getSession();
@@ -16,16 +17,7 @@ export default async function selectProject() {
   });
 
   if (response.ok) {
-    const projects: Array<{
-      id: number;
-      logical_name: string;
-      physical_name: string;
-      logo_id: number;
-      stripe_customer_id: string;
-      active: boolean;
-      created_at: string;
-      updated_at: string;
-    }> = (await response.json()) as any;
+    const projects = (await response.json()) as Array<Project>;
 
     const project = await select({
       choices: projects.map((p) => {

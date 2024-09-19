@@ -2,8 +2,9 @@ import Configstore from "configstore";
 import { getSession } from "../session";
 import { getApiUrl } from "../utils";
 import { checkbox } from "@inquirer/prompts";
+import ShortModel from "../types/short-model";
 
-export default async function selectModel() {
+export default async function selectModel(all?: boolean) {
   const config = new Configstore("chow");
   const project = config.get("project");
   const { accessToken } = await getSession();
@@ -19,19 +20,24 @@ export default async function selectModel() {
   if (!response.ok) {
     throw new Error("Failed to fetch models");
   }
-  const models: Array<{
-    id: number;
-    logical_name: string;
-    physical_name: string;
-    description: string;
-    section_id: number;
-  }> = (await response.json()) as any;
+  const models = (await response.json()) as Array<ShortModel>;
 
-  const selectedModels = await checkbox({
-    message: "Select a model:",
-    choices: models.map((model) => ({
-      name: model.logical_name,
-      value: model.physical_name,
-    })),
-  });
+  if (all) {
+    config.set(
+      "models",
+      models.map((model) => model.physical_name)
+    );
+  } else {
+    const selectedModels = await checkbox({
+      message: "Select a model:",
+      choices: models.map((model) => ({
+        name: model.logical_name,
+        value: model.physical_name,
+      })),
+    });
+    if (!selectedModels || selectedModels.length === 0) {
+      throw new Error("No models selected");
+    }
+    config.set("models", selectedModels);
+  }
 }

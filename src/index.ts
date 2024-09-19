@@ -38,14 +38,17 @@ program.command("project").action(() => {
   }
 });
 
-program.command("generate").action(() => {
-  try {
-    selectModels();
-  } catch (error) {
-    if (error instanceof Error) {
-      console.error(error.message);
+program
+  .command("generate")
+  .option("-a, --all", "Generate all models")
+  .action((options) => {
+    try {
+      selectModels(options.all);
+    } catch (error) {
+      if (error instanceof Error) {
+        console.error(error.message);
+      }
     }
-  }
-});
+  });
 
 program.parse();
