@@ -23,6 +23,7 @@
     "commander": "^12.1.0",
     "configstore": "^7.0.0",
     "json-schema-to-typescript": "^15.0.2",
-    "jwt-decode": "^4.0.0"
+    "jwt-decode": "^4.0.0",
+    "yoctocolors": "^2.1.1"
   }
 }

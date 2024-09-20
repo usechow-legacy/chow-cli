@@ -89,7 +89,6 @@ export const fieldTypes: Field2JsonSchema[] = [
 export const getFieldTypeById = (id: number) => {
   const fieldType = fieldTypes.find((fieldType) => fieldType.id === id);
   if (!fieldType) {
-    console.error(`Field type with id ${id} not found`);
     throw new Error(`Field type with id ${id} not found`);
   }
   return fieldType;

@@ -5,6 +5,7 @@ import logout from "./commands/logout";
 import selectModels from "./commands/select-models";
 import selectProject from "./commands/select-project";
 import generateModels from "./commands/generate-models";
+import { red } from "yoctocolors";
 
 const program = new Command();
 
@@ -15,7 +16,7 @@ program.command("init").action(async () => {
     await selectModels();
   } catch (error) {
     if (error instanceof Error) {
-      console.error(error.message);
+      console.log(red(error.message));
     }
   }
 });
@@ -25,7 +26,7 @@ program.command("login").action(() => {
     login();
   } catch (error) {
     if (error instanceof Error) {
-      console.error(error.message);
+      console.log(red(error.message));
     }
   }
 });
@@ -35,7 +36,7 @@ program.command("logout").action(() => {
     logout();
   } catch (error) {
     if (error instanceof Error) {
-      console.error(error.message);
+      console.log(red(error.message));
     }
   }
 });
@@ -45,7 +46,7 @@ program.command("project").action(() => {
     selectProject();
   } catch (error) {
     if (error instanceof Error) {
-      console.error(error.message);
+      console.log(red(error.message));
     }
   }
 });
@@ -59,7 +60,7 @@ program
       await generateModels();
     } catch (error) {
       if (error instanceof Error) {
-        console.error(error.message);
+        console.log(red(error.message));
       }
     }
   });
