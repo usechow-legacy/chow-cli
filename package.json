@@ -14,6 +14,7 @@
   },
   "license": "ISC",
   "devDependencies": {
+    "@types/figlet": "^1.5.8",
     "@types/node": "^18.19.50",
     "typescript": "^5.5.4"
   },
@@ -22,6 +23,7 @@
     "@types/configstore": "^6.0.2",
     "commander": "^12.1.0",
     "configstore": "^7.0.0",
+    "figlet": "^1.7.0",
     "json-schema-to-typescript": "^15.0.2",
     "jwt-decode": "^4.0.0",
     "yoctocolors": "^2.1.1"

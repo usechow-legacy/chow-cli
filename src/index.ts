@@ -5,6 +5,7 @@ import logout from "./commands/logout";
 import selectModels from "./commands/select-models";
 import selectProject from "./commands/select-project";
 import generateModels from "./commands/generate-models";
+import asciiArt from "./commands/ascii-art";
 import { red } from "yoctocolors";
 
 const program = new Command();
@@ -64,5 +65,9 @@ program
       }
     }
   });
+
+program.command("ascii").action(() => {
+  asciiArt();
+});
 
 program.parse();
