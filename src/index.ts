@@ -14,36 +14,7 @@ program.command("init").action(async () => {
     await login();
     await selectProject();
     await selectModels();
-  } catch (error) {
-    if (error instanceof Error) {
-      console.log(red(error.message));
-    }
-  }
-});
-
-program.command("login").action(() => {
-  try {
-    login();
-  } catch (error) {
-    if (error instanceof Error) {
-      console.log(red(error.message));
-    }
-  }
-});
-
-program.command("logout").action(() => {
-  try {
-    logout();
-  } catch (error) {
-    if (error instanceof Error) {
-      console.log(red(error.message));
-    }
-  }
-});
-
-program.command("project").action(() => {
-  try {
-    selectProject();
+    await generateModels();
   } catch (error) {
     if (error instanceof Error) {
       console.log(red(error.message));
@@ -52,7 +23,47 @@ program.command("project").action(() => {
 });
 
 program
+  .command("login")
+  .description("Log in to have access to your projects")
+  .action(async () => {
+    try {
+      await login();
+    } catch (error) {
+      if (error instanceof Error) {
+        console.log(red(error.message));
+      }
+    }
+  });
+
+program
+  .command("logout")
+  .description("Log out the current user")
+  .action(async () => {
+    try {
+      await logout();
+    } catch (error) {
+      if (error instanceof Error) {
+        console.log(red(error.message));
+      }
+    }
+  });
+
+program
+  .command("project")
+  .description("Change the selected project")
+  .action(async () => {
+    try {
+      await selectProject();
+    } catch (error) {
+      if (error instanceof Error) {
+        console.log(red(error.message));
+      }
+    }
+  });
+
+program
   .command("generate")
+  .description("Generate models from selected project")
   .option("-a, --all", "Generate all models")
   .action(async (options) => {
     try {
