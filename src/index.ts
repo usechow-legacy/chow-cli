@@ -5,6 +5,7 @@ import logout from "./commands/logout";
 import selectModels from "./commands/select-models";
 import selectProject from "./commands/select-project";
 import generateModels from "./commands/generate-models";
+import setDir from "./commands/set-dir";
 import { red } from "yoctocolors";
 
 const program = new Command();
@@ -54,6 +55,20 @@ program
   .action(async () => {
     try {
       await selectProject();
+    } catch (error) {
+      if (error instanceof Error) {
+        console.log(red(error.message));
+      }
+    }
+  });
+
+program
+  .command("dir")
+  .argument("<dir>", "Directory where the models will be generated")
+  .description("Change the directory where the models will be generated")
+  .action(async (dir) => {
+    try {
+      setDir(dir);
     } catch (error) {
       if (error instanceof Error) {
         console.log(red(error.message));

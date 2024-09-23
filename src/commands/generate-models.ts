@@ -6,7 +6,7 @@ import FullModel from "../types/full-model";
 
 export default async function generateModels() {
   const { accessToken } = await getSession();
-  const { project, models } = getConfig();
+  const { project, models, modelsDir } = getConfig();
   if (!project) {
     throw new Error("No project selected");
   }
@@ -25,8 +25,10 @@ export default async function generateModels() {
       throw new Error(`Failed to fetch model ${model}`);
     }
     const data = (await response.json()) as FullModel;
+
     createInterface(
       data.physical_name,
+      modelsDir || "models",
       Object.fromEntries(
         data.fields
           .map((field) => {

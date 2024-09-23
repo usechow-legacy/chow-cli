@@ -10,6 +10,7 @@ export function createEnum(name: string, values: Array<string>) {
 
 export function createInterface(
   name: string,
+  dir: string,
   properties: JSONSchema,
   required: Array<string>
 ) {
@@ -21,8 +22,8 @@ export function createInterface(
   compile(jsonSchema, name, {
     bannerComment: "/*\n\tDO NOT MODIFY IT BY HAND!\n*/",
   }).then(async (ts) => {
-    createDirIfNotExists("models");
-    await writeFile(`models/${name}.ts`, ts);
+    createDirIfNotExists(dir);
+    await writeFile(`${dir}/${name}.ts`, ts);
   });
 }
 
