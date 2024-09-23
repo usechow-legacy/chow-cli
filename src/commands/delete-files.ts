@@ -1,7 +1,7 @@
 import { rmdir } from "fs/promises";
-import { createDirIfNotExists } from "../utils";
+import { createDirIfNotExists, removeDir } from "../utils";
 
 export default async function DeleteFiles() {
-  await rmdir("models", { recursive: true });
+  await removeDir("models");
   await createDirIfNotExists("models");
 }

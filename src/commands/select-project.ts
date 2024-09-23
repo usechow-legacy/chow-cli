@@ -1,13 +1,12 @@
 import { getApiUrl } from "../utils";
 import { select } from "@inquirer/prompts";
 import { getSession, getUser } from "../session";
-import Configstore from "configstore";
 import Project from "../types/project";
+import { setConfig } from "../configuration";
 
 export default async function selectProject() {
   const { accessToken } = await getSession();
   const { id } = getUser();
-  const config = new Configstore("chow");
 
   const response = await fetch(getApiUrl(`admins/${id}/projects`), {
     method: "GET",
@@ -30,7 +29,7 @@ export default async function selectProject() {
       message: "Select a project:",
     });
 
-    config.set("project", project);
+    setConfig({ project });
   } else {
     throw new Error("Failed to fetch projects");
   }

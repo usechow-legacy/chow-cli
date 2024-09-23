@@ -1,5 +1,5 @@
 import { compile, JSONSchema } from "json-schema-to-typescript";
-import { mkdir, writeFile } from "fs/promises";
+import { mkdir, rmdir, writeFile } from "fs/promises";
 import { existsSync } from "fs";
 
 export function createEnum(name: string, values: Array<string>) {
@@ -30,6 +30,10 @@ export async function createDirIfNotExists(dir: string) {
   if (!existsSync(dir)) {
     await mkdir(dir);
   }
+}
+
+export async function removeDir(dir: string) {
+  await rmdir(dir, { recursive: true });
 }
 
 export function getApiUrl(path: string) {

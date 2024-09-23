@@ -1,12 +1,11 @@
-import Configstore from "configstore";
 import { getSession } from "../session";
 import { getApiUrl } from "../utils";
 import { checkbox } from "@inquirer/prompts";
 import ShortModel from "../types/short-model";
+import { getConfig, setConfig } from "../configuration";
 
 export default async function selectModel(all?: boolean) {
-  const config = new Configstore("chow");
-  const project = config.get("project");
+  const { project } = getConfig();
   const { accessToken } = await getSession();
   if (!project) {
     throw new Error("No project selected");
@@ -23,10 +22,7 @@ export default async function selectModel(all?: boolean) {
   const models = (await response.json()) as Array<ShortModel>;
 
   if (all) {
-    config.set(
-      "models",
-      models.map((model) => model.physical_name)
-    );
+    setConfig({ models: models.map((model) => model.physical_name) });
   } else {
     const selectedModels = await checkbox({
       message: "Select a model:",
@@ -38,6 +34,6 @@ export default async function selectModel(all?: boolean) {
     if (!selectedModels || selectedModels.length === 0) {
       throw new Error("No models selected");
     }
-    config.set("models", selectedModels);
+    setConfig({ models: selectedModels });
   }
 }

@@ -1,4 +1,4 @@
-import Configstore from "configstore";
+import { getConfig } from "../configuration";
 import { getSession } from "../session";
 import { createInterface, getApiUrl } from "../utils";
 import { getFieldTypeById } from "../field-type";
@@ -6,9 +6,7 @@ import FullModel from "../types/full-model";
 
 export default async function generateModels() {
   const { accessToken } = await getSession();
-  const config = new Configstore("chow");
-  const project = config.get("project");
-  const models = config.get("models") as string[];
+  const { project, models } = getConfig();
   if (!project) {
     throw new Error("No project selected");
   }
