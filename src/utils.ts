@@ -1,5 +1,6 @@
 import { compile, JSONSchema } from "json-schema-to-typescript";
-import { existsSync, mkdirSync, writeFileSync } from "fs";
+import { mkdir, writeFile } from "fs/promises";
+import { existsSync } from "fs";
 
 export function createEnum(name: string, values: Array<string>) {
   return `export enum ${name} {
@@ -19,15 +20,15 @@ export function createInterface(
   };
   compile(jsonSchema, name, {
     bannerComment: "/*\n\tDO NOT MODIFY IT BY HAND!\n*/",
-  }).then((ts) => {
+  }).then(async (ts) => {
     createDirIfNotExists("models");
-    writeFileSync(`models/${name}.ts`, ts);
+    await writeFile(`models/${name}.ts`, ts);
   });
 }
 
-function createDirIfNotExists(dir: string) {
+export async function createDirIfNotExists(dir: string) {
   if (!existsSync(dir)) {
-    mkdirSync(dir);
+    await mkdir(dir);
   }
 }
 
