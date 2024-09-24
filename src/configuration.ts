@@ -22,9 +22,19 @@ export function setConfig(data: ConfigurationData) {
   }
 }
 
-export function removeConfig() {
+export function removeConfig(
+  project: boolean,
+  models: boolean,
+  modelsDir: boolean
+) {
   const config = new Configstore("chow");
-  config.delete("project");
-  config.delete("models");
-  config.delete("models-dir");
+  if (project) {
+    config.delete("project");
+  }
+  if (models) {
+    config.delete("models");
+  }
+  if (modelsDir) {
+    config.delete("models-dir");
+  }
 }

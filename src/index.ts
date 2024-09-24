@@ -7,6 +7,7 @@ import selectProject from "./commands/select-project";
 import generateModels from "./commands/generate-models";
 import setDir from "./commands/set-dir";
 import { red } from "yoctocolors";
+import { setConfig } from "./configuration";
 
 const program = new Command();
 
@@ -77,12 +78,25 @@ program
   });
 
 program
+  .command("reset-dir")
+  .description("Reset the directory where the models will be generated")
+  .action(async () => {
+    try {
+      setDir();
+    } catch (error) {
+      if (error instanceof Error) {
+        console.log(red(error.message));
+      }
+    }
+  });
+
+program
   .command("generate")
   .description("Generate models from selected project")
   .option("-a, --all", "Generate all models")
-  .action(async (options) => {
+  .action(async (all) => {
     try {
-      await selectModels(options.all);
+      await selectModels(all);
       await generateModels();
     } catch (error) {
       if (error instanceof Error) {
