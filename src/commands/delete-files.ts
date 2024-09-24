@@ -4,6 +4,6 @@ import { getConfig } from "../configuration";
 
 export default async function DeleteFiles() {
   const { modelsDir } = getConfig();
-  await removeDir(modelsDir || "models");
-  await createDirIfNotExists(modelsDir || "models");
+  await removeDir(modelsDir || ".chow");
+  await createDirIfNotExists(modelsDir || ".chow");
 }

@@ -74,7 +74,7 @@ export const fieldTypes: Field2JsonSchema[] = [
   },
   {
     id: FieldTypeEnum.RELATION,
-    jsonSchema: { type: "object" }, //todo: add properties
+    jsonSchema: {},
   },
   {
     id: FieldTypeEnum.DECIMAL_NUMBER,
@@ -86,7 +86,18 @@ export const fieldTypes: Field2JsonSchema[] = [
   },
 ];
 
-export const getFieldTypeById = (id: number) => {
+export const getFieldTypeById = (id: number, refModel?: string) => {
+  if (id === FieldTypeEnum.RELATION) {
+    return {
+      id: FieldTypeEnum.RELATION,
+      jsonSchema: {
+        tsType: refModel
+          ? refModel.charAt(0).toUpperCase() + refModel.slice(1)
+          : "any",
+      },
+    };
+  }
+
   const fieldType = fieldTypes.find((fieldType) => fieldType.id === id);
   if (!fieldType) {
     throw new Error(`Field type with id ${id} not found`);

@@ -1,3 +1,5 @@
+import Relation from "./relation";
+
 export default interface Field {
   id: number;
   logical_name: string;
@@ -10,4 +12,5 @@ export default interface Field {
   multiple_values: boolean;
   created_at: string;
   updated_at: string;
+  relation?: Relation;
 }
