@@ -7,7 +7,6 @@ import selectProject from "./commands/select-project";
 import generateModels from "./commands/generate-models";
 import setDir from "./commands/set-dir";
 import { red } from "yoctocolors";
-import { setConfig } from "./configuration";
 
 const program = new Command();
 

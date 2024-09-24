@@ -1,6 +1,4 @@
 import { compile, JSONSchema } from "json-schema-to-typescript";
-import { mkdir, rmdir, writeFile } from "fs/promises";
-import { existsSync } from "fs";
 
 export function createEnum(name: string, values: Array<string>) {
   return `export enum ${name} {
@@ -20,16 +18,6 @@ export async function createInterface(
   };
   const interfaceText = await compile(jsonSchema, name, { bannerComment: "" });
   return interfaceText;
-}
-
-export async function createDirIfNotExists(dir: string) {
-  if (!existsSync(dir)) {
-    await mkdir(dir);
-  }
-}
-
-export async function removeDir(dir: string) {
-  await rmdir(dir, { recursive: true });
 }
 
 export function getApiUrl(path: string) {

@@ -1,9 +1,9 @@
 import { getConfig } from "../configuration";
 import { getSession } from "../session";
-import { createDirIfNotExists, createInterface, getApiUrl } from "../utils";
+import { createInterface, getApiUrl } from "../utils";
+import { createDirIfNotExists, writeInFile } from "../files";
 import { getFieldTypeById } from "../field-type";
 import FullModel from "../types/full-model";
-import { writeFile } from "fs";
 
 export default async function generateModels() {
   const { accessToken } = await getSession();
@@ -15,7 +15,9 @@ export default async function generateModels() {
     throw new Error("No models selected");
   }
 
-  const fileContent: Array<string> = [];
+  const fileContent: Array<string> = [
+    "/*\n\tThis file was created by Chow.\n\tDO NOT MODIFY IT BY HAND\n*/",
+  ];
 
   for (const model of models) {
     const response = await fetch(getApiUrl(`models/${model}`), {
@@ -55,13 +57,5 @@ export default async function generateModels() {
   }
 
   createDirIfNotExists(modelsDir || ".chow");
-  writeFile(
-    `${modelsDir || ".chow"}/models.ts`,
-    fileContent.join(""),
-    (err) => {
-      if (err) {
-        throw new Error(`Failed to write file`);
-      }
-    }
-  );
+  writeInFile(`${modelsDir || ".chow"}/models.ts`, fileContent.join(""));
 }
