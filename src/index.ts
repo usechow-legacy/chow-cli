@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 import { Command } from "commander";
+import { red } from "yoctocolors";
+import generateEnum from "./commands/generate-enum";
+import generateModels from "./commands/generate-models";
 import login from "./commands/login";
 import logout from "./commands/logout";
 import selectModels from "./commands/select-models";
 import selectProject from "./commands/select-project";
-import generateModels from "./commands/generate-models";
 import setDir from "./commands/set-dir";
-import { red } from "yoctocolors";
 
 const program = new Command();
 
@@ -14,8 +15,9 @@ program.command("init").action(async () => {
   try {
     await login();
     await selectProject();
-    await selectModels();
+    await selectModels(true);
     await generateModels();
+    await generateEnum();
   } catch (error) {
     if (error instanceof Error) {
       console.log(red(error.message));
@@ -97,6 +99,7 @@ program
     try {
       await selectModels(all);
       await generateModels();
+      await generateEnum();
     } catch (error) {
       if (error instanceof Error) {
         console.log(red(error.message));

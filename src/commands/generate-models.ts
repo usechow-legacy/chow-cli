@@ -1,9 +1,9 @@
 import { getConfig } from "../configuration";
-import { getSession } from "../session";
-import { createInterface, getApiUrl } from "../utils";
-import { createDirIfNotExists, writeInFile } from "../files";
 import { getFieldTypeById } from "../field-type";
+import { createDirIfNotExists, writeInFile } from "../files";
+import { getSession } from "../session";
 import FullModel from "../types/full-model";
+import { createInterface, getApiUrl } from "../utils";
 
 export default async function generateModels() {
   const { accessToken } = await getSession();
@@ -56,6 +56,6 @@ export default async function generateModels() {
     );
   }
 
-  createDirIfNotExists(modelsDir || ".chow");
-  writeInFile(`${modelsDir || ".chow"}/models.ts`, fileContent.join(""));
+  await createDirIfNotExists(modelsDir || ".chow");
+  await writeInFile(`${modelsDir || ".chow"}/models.ts`, fileContent.join(""));
 }

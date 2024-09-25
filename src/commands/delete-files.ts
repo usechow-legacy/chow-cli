@@ -1,6 +1,5 @@
-import { rmdir } from "fs/promises";
-import { createDirIfNotExists, removeDir } from "../utils";
 import { getConfig } from "../configuration";
+import { createDirIfNotExists, removeDir } from "../files";
 
 export default async function DeleteFiles() {
   const { modelsDir } = getConfig();
